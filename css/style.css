@@ -549,7 +549,7 @@ a {
 }
 
 .can-block {
-  margin-top: 36px;
+  margin-top: 56px;
 }
 
 .can-list {
@@ -634,9 +634,6 @@ a {
 }
 
 /* 경력 블록: 두 칸을 가로로 모두 차지 */
-.info-block-wide {
-  grid-column: 1 / -1;
-}
 
 /* 경력 행: 왼쪽 기간 + 오른쪽 "곳 · 역할"과 하는 일 (왼쪽 정렬) */
 .kv-career {
@@ -645,7 +642,7 @@ a {
 
 .kv-career > div {
   display: grid;
-  grid-template-columns: 150px minmax(0, 1fr);
+  grid-template-columns: 132px minmax(0, 1fr);
   gap: 16px;
 }
 
@@ -697,29 +694,74 @@ a {
   background: var(--stone);
 }
 
-/* 프로필: 왼쪽 증명사진 + 오른쪽 이름·연락처 */
-.profile-row {
-  display: flex;
-  align-items: flex-start;
-  gap: 24px;
-  padding: 18px 8px 0;
+/* 자기소개 1) 인적 사항: 왼쪽 사진 + 오른쪽 이름·소개·연락처 */
+.profile-card {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 40px;
+  align-items: start;
 }
 
-.profile-row .kv {
-  flex: 1;
-  min-width: 0;
-  padding: 0;
-}
-
-/* 증명사진 크기, 얼굴과 어깨선이 보이게 위쪽 기준으로 채움 */
+/* 증명사진 비율(3:4)로 고정, 얼굴·어깨선이 보이게 위쪽 기준으로 채움 */
 .profile-photo {
-  flex-shrink: 0;
-  width: 140px;
-  height: 180px;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
   border: 1px solid var(--line);
+  border-radius: 10px;
   background: var(--sand);
   object-fit: cover;
-  object-position: center top;
+  object-position: top center;
+}
+
+.profile-info {
+  display: grid;
+  gap: 18px;
+}
+
+.profile-name {
+  padding: 4px 8px 0;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.profile-name span {
+  margin-left: 8px;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.profile-text {
+  padding: 0 8px;
+}
+
+/* 연락처: 이름표 고정 폭 + 값은 왼쪽 정렬 (이력서처럼) */
+.profile-kv {
+  padding: 4px 8px 0;
+}
+
+.profile-kv > div {
+  justify-content: flex-start;
+}
+
+.profile-kv dt {
+  width: 80px;
+  color: var(--muted);
+}
+
+.profile-kv dd {
+  text-align: left;
+}
+
+/* 2) 왼쪽 칸: 학력 아래 어학 */
+.info-col {
+  display: grid;
+  align-content: start;
+  gap: 40px;
 }
 
 /* ---------- 4. 스킬 ---------- */
@@ -1451,18 +1493,6 @@ a {
    화면 크기별 조정
    ========================================================= */
 
-/* 아주 좁은 휴대폰: 증명사진을 이름·연락처 위로 */
-@media (max-width: 480px) {
-  .profile-row {
-    flex-direction: column;
-    gap: 16px;
-  }
-
-  .profile-row .kv {
-    width: 100%;
-  }
-}
-
 /* 태블릿 이하: 장식 숨기고 두 칸 배치를 한 칸으로 */
 @media (max-width: 900px) {
   .deco {
@@ -1470,6 +1500,7 @@ a {
   }
 
   .cover-bottom,
+  .info-grid,
   .project-grid,
   .card-grid,
   .case-grid,
@@ -1480,6 +1511,11 @@ a {
 
   .info-boxes {
     grid-template-columns: 1fr;
+  }
+
+  .profile-card {
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 28px;
   }
 
   .case {
@@ -1514,6 +1550,16 @@ a {
 
 /* 스마트폰 (734px 이하) */
 @media (max-width: 734px) {
+  /* 인적 사항: 사진을 위에 작게, 정보는 아래 */
+  .profile-card {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .profile-photo {
+    max-width: 180px;
+  }
+
   /* 데이터베이스 구조도: 휴대폰에서는 1열 */
   .schema-grid,
   .career-points,
@@ -1704,6 +1750,10 @@ a {
 
   #intro .section-body {
     padding-bottom: 24px;
+  }
+
+  #intro .can-block {
+    margin-top: 36px;
   }
 
   /* 실행 화면 캡처는 PDF에서 한 장씩 크게 (글자가 읽히도록) */

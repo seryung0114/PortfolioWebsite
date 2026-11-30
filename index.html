@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap">
   <!-- ?v= 숫자: CSS·JS를 고친 뒤 이 숫자를 바꾸면 방문자 브라우저가 예전 파일 대신 새 파일을 받음 -->
-  <link rel="stylesheet" href="css/style.css?v=20261130-2">
+  <link rel="stylesheet" href="css/style.css?v=20261130-3">
 </head>
 <body>
   <!-- 키보드 사용자가 메뉴를 건너뛰고 본문으로 바로 이동 -->
@@ -153,63 +153,76 @@
       </header>
 
       <div class="container section-body">
-        <div>
-          <!-- 소개글 -->
-          <p class="intro-text">
-            코드가 잘 돌아가는 것만큼 그 결과를 사람이 믿고 쓸 수 있는지가 중요하다고 생각합니다.
-            개발 경험을 살려 데이터를 정확하게 다루고, 그 결과가 실제 업무 판단으로 이어지도록 연결하겠습니다.
-          </p>
-
-          <!-- 할 수 있는 것: 항목마다 근거 프로젝트를 함께 표시 -->
-          <div class="info-block can-block">
-            <h3 class="block-title">할 수 있는 것</h3>
-            <ul class="can-list">
-              <li><span>SQL과 Java를 활용한 데이터 구조 설계 및 조회</span><a href="projects/project-2.html">화장품 매장 판매 분석</a></li>
-              <li><span>Python과 Firebase를 활용한 웹 기능 구현</span><a href="projects/project-1.html">교내 중고 거래 웹사이트</a></li>
-              <li><span>Git 협업 과정에서 발생한 문제 분석 및 해결</span><a href="projects/project-1.html">교내 중고 거래 웹사이트</a></li>
-              <li><span>데이터 검증과 테스트를 통한 결과 신뢰성 확보</span><span class="can-proof">두 프로젝트</span></li>
-            </ul>
-          </div>
-
-          <div class="info-grid">
-            <div class="info-block">
-              <h3 class="block-title">프로필</h3>
-              <!-- 증명사진 크기(140 x 180) 사진 + 이름·연락처 -->
-              <div class="profile-row">
-                <img class="profile-photo" src="assets/images/profile.webp" alt="천세령 프로필 사진" width="892" height="1283">
-              <dl class="kv">
-                <div>
-                  <dt>NAME</dt>
-                  <dd>천세령</dd>
-                </div>
-                <div>
-                  <dt>E-MAIL</dt>
-                  <dd><a href="mailto:seryung011400@gmail.com">seryung011400@gmail.com</a></dd>
-                </div>
-                <div>
-                  <dt>GITHUB</dt>
-                  <dd><a href="https://github.com/seryung0114">github.com/seryung0114</a></dd>
-                </div>
-              </dl>
+        <!-- 1) 인적 사항: 왼쪽 사진(증명사진 비율 3:4) + 오른쪽 이름·소개·연락처 -->
+        <div class="profile-card">
+          <img class="profile-photo" src="assets/images/profile.webp" alt="천세령 프로필 사진" width="892" height="1283">
+          <div class="profile-info">
+            <h3 class="block-title">프로필</h3>
+            <p class="profile-name">천세령 <span>이화여자대학교 컴퓨터공학과 재학</span></p>
+            <p class="intro-text profile-text">
+              코드가 잘 돌아가는 것만큼 그 결과를 사람이 믿고 쓸 수 있는지가 중요하다고 생각합니다.
+              개발 경험을 살려 데이터를 정확하게 다루고, 그 결과가 실제 업무 판단으로 이어지도록 연결하겠습니다.
+            </p>
+            <dl class="kv profile-kv">
+              <div>
+                <dt>지원 분야</dt>
+                <dd>데이터 운영·분석</dd>
               </div>
-            </div>
+              <div>
+                <dt>E-MAIL</dt>
+                <dd><a href="mailto:seryung011400@gmail.com">seryung011400@gmail.com</a></dd>
+              </div>
+              <div>
+                <dt>GITHUB</dt>
+                <dd><a href="https://github.com/seryung0114">github.com/seryung0114</a></dd>
+              </div>
+            </dl>
+          </div>
+        </div>
 
+        <!-- 2) 왼쪽 학력·어학 | 오른쪽 경력 -->
+        <div class="info-grid">
+          <div class="info-col">
             <div class="info-block">
               <h3 class="block-title">학력</h3>
-              <dl class="kv">
+              <dl class="kv kv-career">
+                <div>
+                  <dt>2024.03 – 재학 중</dt>
+                  <dd><strong>이화여자대학교 컴퓨터공학과</strong></dd>
+                </div>
                 <div>
                   <dt>2022</dt>
                   <dd>창덕여자고등학교 졸업</dd>
                 </div>
-                <div>
-                  <dt>2024.03 – 재학 중</dt>
-                  <dd>이화여자대학교 컴퓨터공학과</dd>
-                </div>
               </dl>
             </div>
 
-            <!-- 경력: 가로로 넓은 블록. 최근 경력이 위로, 행 하나 = 경력 하나 -->
-            <div class="info-block info-block-wide">
+            <!-- 어학: 어학연수와 공인 성적 -->
+            <div class="info-block">
+              <h3 class="block-title">어학</h3>
+              <dl class="kv kv-career">
+                <div>
+                  <dt>2026.08 – 2026.12</dt>
+                  <dd>
+                    <strong>ILSC Toronto English Language School</strong> <span class="career-dur">5개월</span>
+                    <ul class="career-points career-points-1">
+                      <li>캐나다 토론토 어학연수</li>
+                      <li>최상위 반(Advanced 2) 도달</li>
+                      <li>AI 기반 영어 학습 앱 기획 및 영어 발표</li>
+                      <li>다국적 학생들과 역할을 나눠 비즈니스 상황 영어 토론</li>
+                    </ul>
+                  </dd>
+                </div>
+                <div>
+                  <dt>2025.09.28</dt>
+                  <dd><strong>TOEFL 80점</strong></dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+
+            <!-- 경력: 최근 경력이 위로, 행 하나 = 경력 하나 -->
+            <div class="info-block">
               <h3 class="block-title">경력</h3>
               <dl class="kv kv-career">
                 <div>
@@ -236,31 +249,18 @@
                 </div>
               </dl>
             </div>
-
-            <!-- 어학: 어학연수와 공인 성적 -->
-            <div class="info-block info-block-wide">
-              <h3 class="block-title">어학</h3>
-              <dl class="kv kv-career">
-                <div>
-                  <dt>2026.08 – 2026.12</dt>
-                  <dd>
-                    <strong>ILSC Toronto English Language School · 캐나다 토론토</strong> <span class="career-dur">5개월</span>
-                    <ul class="career-points career-points-1">
-                      <li>최상위 반(Advanced 2) 도달</li>
-                      <li>AI 기반 영어 학습 앱 기획 및 영어 발표</li>
-                      <li>다국적 학생들과 역할을 나눠 비즈니스 상황 영어 토론</li>
-                    </ul>
-                  </dd>
-                </div>
-                <div>
-                  <dt>2025.09.28</dt>
-                  <dd><strong>TOEFL 80점</strong></dd>
-                </div>
-              </dl>
-            </div>
-          </div>
         </div>
 
+        <!-- 3) 할 수 있는 것: 항목마다 근거 프로젝트를 함께 표시 -->
+          <div class="info-block can-block">
+            <h3 class="block-title">할 수 있는 것</h3>
+            <ul class="can-list">
+              <li><span>SQL과 Java를 활용한 데이터 구조 설계 및 조회</span><a href="projects/project-2.html">화장품 매장 판매 분석</a></li>
+              <li><span>Python과 Firebase를 활용한 웹 기능 구현</span><a href="projects/project-1.html">교내 중고 거래 웹사이트</a></li>
+              <li><span>Git 협업 과정에서 발생한 문제 분석 및 해결</span><a href="projects/project-1.html">교내 중고 거래 웹사이트</a></li>
+              <li><span>데이터 검증과 테스트를 통한 결과 신뢰성 확보</span><span class="can-proof">두 프로젝트</span></li>
+            </ul>
+          </div>
       </div>
     </section>
 
@@ -457,6 +457,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=20261130-2" defer></script>
+  <script src="js/main.js?v=20261130-3" defer></script>
 </body>
 </html>
