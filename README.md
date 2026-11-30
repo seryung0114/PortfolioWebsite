@@ -45,6 +45,7 @@ python3 -m http.server 8000
 - 무료 플랜에서는 저장소가 **Public** 이어야 Pages를 쓸 수 있습니다.
 - GitHub Pages는 파일 이름의 대소문자를 구분합니다. (`Resume.pdf` ≠ `resume.pdf`)
 - `.nojekyll` 파일은 GitHub의 Jekyll 변환을 끄고 파일을 그대로 올리게 합니다. 지우지 마세요.
+- CSS·JS를 고쳤는데 사이트에 예전 모양이 보이면 브라우저가 예전 파일을 쓰는 것입니다. HTML 파일들의 `style.css?v=20261130`, `main.js?v=20261130` 숫자를 오늘 날짜 등으로 바꿔 push 하면 새 파일을 받습니다. (상세 페이지 2개도 함께)
 
 ## 배포 전 확인 목록
 
